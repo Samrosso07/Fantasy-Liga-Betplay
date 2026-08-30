@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Admin — Fantasy Liga BetPlay{% endblock %}
+{% block content %}
+
+<div class="card">
+  <h1>Administración de jornadas</h1>
+  <p>
+    Acá se abre una jornada para que todos puedan armar su alineación, y se cierra
+    cuando ya se jugaron sus partidos (o los suficientes) para calcular puntos.
+    Sin esto abierto, nadie puede tocar su alineación — ver reglas_equipos.md §5.
+    Cualquiera que haya entrado puede usar esta pantalla: es un juego entre amigos,
+    se maneja por confianza, no por permisos.
+  </p>
+</div>
+
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2>Datos</h2>
+      <p>Trae partidos y plantillas nuevos de ESPN y recalcula los precios. Corre solo cada
+        pocas horas (Fase 5) — este botón es para cuando no querés esperar.</p>
+    </div>
+    <button class="btn btn-ghost" id="btn-sync">Sincronizar ahora</button>
+  </div>
+  <div id="sync-alert"></div>
+</div>
+
+<div id="admin-alert"></div>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr><th>Jornada</th><th>Partidos</th><th>Fechas</th><th>Estado</th><th></th></tr>
+    </thead>
+    <tbody id="admin-rows">
+      {% for j in jornadas %}
+      <tr data-jornada="{{ j.jornada }}">
+        <td><strong>{{ j.jornada }}</strong></td>
+        <td>{{ j.jugados }}/{{ j.total_partidos }} jugados</td>
+        <td style="color: var(--text-faint); font-size: 0.8rem;">{{ j.desde[:10] }} → {{ j.hasta[:10] }}</td>
+        <td>
+          {% if j.status == 'abierta' %}
+            <span class="badge" style="background: rgba(46,204,143,0.15); color: var(--good);">abierta</span>
+          {% elif j.status == 'cerrada' %}
+            <span class="badge">cerrada</span>
+          {% else %}
+            <span class="badge">nunca abierta</span>
+          {% endif %}
+        </td>
+        <td class="admin-actions">
+          {% if j.status == 'abierta' %}
+            <button class="btn btn-sm" data-lock="{{ j.jornada }}">Cerrar y calcular puntos</button>
+          {% elif j.status == 'cerrada' %}
+            <button class="btn btn-ghost btn-sm" data-open="{{ j.jornada }}" data-force="1">Reabrir (corrige historia)</button>
+          {% else %}
+            <button class="btn btn-sm" data-open="{{ j.jornada }}">Abrir</button>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if not jornadas %}
+    <p class="empty-state">Todavía no hay jornadas — corre scripts/update_data.py primero.</p>
+  {% endif %}
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

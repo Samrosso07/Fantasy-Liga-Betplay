@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Mi liga — Fantasy Liga BetPlay{% endblock %}
+{% block content %}
+
+<div class="card">
+  <h1>Mi liga</h1>
+  <p>Crea una liga privada o únete con el código de un amigo.</p>
+</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <h2>Crear una liga</h2>
+    <div class="field">
+      <label>Nombre de la liga</label>
+      <input type="text" id="new-league-name" placeholder="Liga de la oficina">
+    </div>
+    <div id="create-alert"></div>
+    <button class="btn" id="btn-create-league" style="margin-top: 8px;">Crear liga</button>
+  </div>
+  <div class="card">
+    <h2>Unirme con un código</h2>
+    <div class="field">
+      <label>Código de invitación</label>
+      <input type="text" id="join-code" placeholder="A1B2C3" style="text-transform: uppercase;">
+    </div>
+    <div id="join-alert"></div>
+    <button class="btn btn-ghost" id="btn-join-league" style="margin-top: 8px;">Unirme</button>
+  </div>
+</div>
+
+<div id="leagues-container"></div>
+
+{% endblock %}
+{% block scripts %}
+<script>
+  window.FANTASY = { teamId: {{ team.team_id }} };
+</script>
+<script src="{{ url_for('static', filename='js/liga.js') }}"></script>
+{% endblock %}

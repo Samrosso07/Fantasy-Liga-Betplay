@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Fantasy Liga BetPlay{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  {% if usuario_actual %}
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <img src="{{ url_for('static', filename='img/liga_betplay_logo.png') }}" alt="Liga BetPlay" class="brand-logo">
+        Fantasy Liga BetPlay
+      </div>
+      <div class="nav-links">
+        <a href="{{ url_for('equipo') }}" class="{{ 'active' if request.endpoint == 'equipo' }}">Mi equipo</a>
+        <a href="{{ url_for('alineacion') }}" class="{{ 'active' if request.endpoint == 'alineacion' }}">Alineación</a>
+        <a href="{{ url_for('jornada_view') }}" class="{{ 'active' if request.endpoint == 'jornada_view' }}">Puntaje por jornada</a>
+        <a href="{{ url_for('liga') }}" class="{{ 'active' if request.endpoint == 'liga' }}">Mi liga</a>
+        <a href="{{ url_for('admin') }}" class="{{ 'active' if request.endpoint == 'admin' }}">Admin</a>
+      </div>
+      {% if jornada_actual %}
+        <span class="budget-chip">Jornada {{ jornada_actual }} abierta</span>
+      {% endif %}
+      <div class="nav-user">
+        <span>{{ usuario_actual.name }}</span>
+        <a href="{{ url_for('logout') }}">salir</a>
+      </div>
+    </div>
+  </nav>
+  {% endif %}
+
+  <div class="page">
+    {% block content %}{% endblock %}
+  </div>
+
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

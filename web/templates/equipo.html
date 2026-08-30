@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Mi equipo — Fantasy Liga BetPlay{% endblock %}
+{% block content %}
+
+{% if not team %}
+<div class="card">
+  <h1>Arma tu equipo</h1>
+  <p>15 jugadores: 2 porteros, 5 defensas, 5 mediocampistas, 3 delanteros. Máximo {{ max_per_real_team }} del mismo equipo real. Presupuesto: {{ budget }}.</p>
+</div>
+
+<div class="grid grid-2" style="align-items: start;">
+  <div>
+    <div class="card" id="builder-summary">
+      <div class="stats-row">
+        <div class="stat"><span class="value" id="stat-spent">0</span><span class="label">Gastado</span></div>
+        <div class="stat"><span class="value" id="stat-budget">{{ budget }}</span><span class="label">Presupuesto</span></div>
+        <div class="stat"><span class="value" id="stat-count">0/15</span><span class="label">Jugadores</span></div>
+      </div>
+      <div class="budget-bar"><div class="budget-bar-fill" id="budget-fill" style="width:0%"></div></div>
+      <div class="formation-check" id="formation-check"></div>
+      <div class="field" style="margin-top: 14px;">
+        <label>Nombre del equipo</label>
+        <input type="text" id="team-name" placeholder="Los Invencibles FC">
+      </div>
+      <div id="builder-alert"></div>
+      <button class="btn btn-block" id="btn-save-team" disabled>Guardar equipo</button>
+    </div>
+
+    <div class="card">
+      <h2>Mi plantilla</h2>
+      <div id="my-squad-list"><p class="empty-state">Todavía no has agregado jugadores.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2>Jugadores disponibles</h2>
+    </div>
+    <div class="tabs" id="pos-tabs">
+      <button class="tab-btn active" data-pos="ALL">Todos</button>
+      <button class="tab-btn" data-pos="POR">POR</button>
+      <button class="tab-btn" data-pos="DEF">DEF</button>
+      <button class="tab-btn" data-pos="MED">MED</button>
+      <button class="tab-btn" data-pos="DEL">DEL</button>
+    </div>
+    <input type="text" id="player-search" placeholder="Buscar jugador o equipo real...">
+    <div id="player-list" style="margin-top: 10px; max-height: 560px; overflow-y: auto;"></div>
+  </div>
+</div>
+
+{% else %}
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h1>{{ team.name }}</h1>
+      <p>Tu plantilla de 15. Haz clic en "vender" para reemplazar a un jugador (misma posición).</p>
+    </div>
+    <div class="stat"><span class="value" id="stat-spent">{{ squad|sum(attribute='price_paid') }}</span><span class="label">de {{ budget }} usado</span></div>
+  </div>
+  <div id="transfer-alert"></div>
+  <div id="squad-owned"></div>
+</div>
+
+<div class="card" id="transfer-panel" style="display:none;">
+  <div class="card-header">
+    <h2>Elegir reemplazo</h2>
+    <button class="btn btn-ghost btn-sm" id="btn-cancel-transfer">Cancelar</button>
+  </div>
+  <input type="text" id="player-search" placeholder="Buscar jugador o equipo real...">
+  <div id="player-list" style="margin-top: 10px; max-height: 420px; overflow-y: auto;"></div>
+</div>
+{% endif %}
+
+{% endblock %}
+{% block scripts %}
+<script>
+  window.FANTASY = {
+    hasTeam: {{ 'true' if team else 'false' }},
+    teamId: {{ team.team_id if team else 'null' }},
+    squad: {{ squad | tojson }},
+    squadComposition: {{ squad_composition | tojson }},
+    budget: {{ budget }},
+    maxPerRealTeam: {{ max_per_real_team }}
+  };
+</script>
+<script src="{{ url_for('static', filename='js/equipo.js') }}"></script>
+{% endblock %}

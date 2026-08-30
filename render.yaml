@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: fantasy-liga-betplay
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn --chdir web --bind 0.0.0.0:$PORT app:app"
+    envVars:
+      - key: DATABASE_URL
+        sync: false        # pegar acá el connection string de Neon (postgresql://...)
+      - key: FANTASY_SECRET_KEY
+        generateValue: true  # Render genera un valor random único, no lo pongas vos
+      - key: SYNC_SECRET
+        generateValue: true  # el mismo valor va como secreto SYNC_SECRET en GitHub Actions

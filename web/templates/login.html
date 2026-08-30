@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Entrar — Fantasy Liga BetPlay{% endblock %}
+{% block content %}
+<div class="login-shell">
+  <div class="login-card">
+    <img src="{{ url_for('static', filename='img/liga_betplay_logo.png') }}" alt="Liga BetPlay" style="height: 64px; display: block; margin: 0 auto 10px;">
+    <div class="login-logo">Fantasy Liga BetPlay</div>
+    <p class="login-sub">Arma tu equipo con jugadores reales del Clausura 2026</p>
+
+    {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+
+    <form method="post" action="{{ url_for('login') }}">
+      <div class="field">
+        <label>Correo</label>
+        <input type="email" name="email" required placeholder="tu@correo.com" autofocus>
+      </div>
+      <div class="field">
+        <label>Nombre (solo la primera vez)</label>
+        <input type="text" name="name" placeholder="Cómo te van a ver tus amigos">
+      </div>
+      <button class="btn btn-block" style="margin-top: 18px;" type="submit">Entrar</button>
+    </form>
+    <p style="text-align:center; margin-top: 16px; font-size: 0.78rem;">
+      Sin contraseña — proyecto para jugar entre amigos, no lo uses con datos sensibles.
+    </p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Puntaje por jornada — Fantasy Liga BetPlay{% endblock %}
+{% block content %}
+
+<div class="card">
+  <div class="card-header">
+    <h1>Puntaje por jornada</h1>
+  </div>
+  {% if not jornadas_disponibles %}
+    <p class="empty-state">Todavía no hay jornadas con partidos jugados.</p>
+  {% else %}
+    <div class="tabs" id="jornada-tabs">
+      {% for j in jornadas_disponibles %}
+        <button class="tab-btn {{ 'active' if j == seleccionada }}" data-jornada="{{ j }}">Jornada {{ j }}</button>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+
+{% if jornadas_disponibles %}
+<div id="jornada-content"></div>
+{% endif %}
+
+{% endblock %}
+{% block scripts %}
+<script>
+  window.FANTASY = { jornadaInicial: {{ seleccionada if seleccionada else 'null' }} };
+</script>
+<script src="{{ url_for('static', filename='js/jornada.js') }}"></script>
+{% endblock %}

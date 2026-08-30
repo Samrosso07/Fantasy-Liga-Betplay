@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Alineación — Fantasy Liga BetPlay{% endblock %}
+{% block content %}
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h1>Alineación</h1>
+      <p>Elige 11 titulares (1 portero, 3-5 defensas, 2-5 mediocampistas, 1-3 delanteros), un capitán y un vice-capitán.</p>
+    </div>
+    {% if jornada %}
+      <span class="budget-chip">Jornada {{ jornada }}</span>
+    {% endif %}
+  </div>
+
+  {% if not jornada %}
+    <p class="empty-state">No hay ninguna jornada abierta para cambios en este momento.</p>
+  {% else %}
+    <div class="stats-row">
+      <div class="stat"><span class="value" id="stat-titulares">0/11</span><span class="label">Titulares</span></div>
+      <div class="stat"><span class="value" id="stat-cap">—</span><span class="label">Capitán</span></div>
+      <div class="stat"><span class="value" id="stat-vice">—</span><span class="label">Vice-capitán</span></div>
+    </div>
+    <div class="formation-check" id="formation-check"></div>
+    <div id="lineup-alert"></div>
+    <button class="btn" id="btn-save-lineup" style="margin-top: 10px;">Guardar alineación</button>
+  {% endif %}
+</div>
+
+{% if jornada %}
+<div class="card" id="squad-board"></div>
+{% endif %}
+
+{% endblock %}
+{% block scripts %}
+<script>
+  window.FANTASY = {
+    teamId: {{ team.team_id }},
+    jornada: {{ jornada if jornada else 'null' }},
+    squad: {{ squad | tojson }}
+  };
+</script>
+<script src="{{ url_for('static', filename='js/alineacion.js') }}"></script>
+{% endblock %}

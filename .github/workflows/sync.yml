@@ -1,0 +1,23 @@
+name: Actualizar datos de la Liga BetPlay
+
+# Fase 5: en vez de correr el pipeline en el runner de GitHub y pelear con
+# cómo persistir un SQLite entre corridas (se perdería toda la data de
+# usuarios — equipos, ligas — que solo vive en la app desplegada), este
+# workflow solo golpea un endpoint de la app ya corriendo en Render. La
+# app corre el pipeline puertas adentro, escribiendo directo en su propia
+# base Postgres — así los datos de referencia (partidos, precios) se
+# actualizan sin tocar ni un byte de lo que armaron los usuarios.
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"  # cada 6 horas (minuto descentrado, buena práctica en Actions)
+  workflow_dispatch: {}  # también se puede disparar a mano desde la pestaña Actions
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Llamar a /api/admin/sync
+        run: |
+          curl -sf --max-time 120 -X POST "${{ secrets.APP_URL }}/api/admin/sync" \
+            -H "X-Sync-Secret: ${{ secrets.SYNC_SECRET }}"
