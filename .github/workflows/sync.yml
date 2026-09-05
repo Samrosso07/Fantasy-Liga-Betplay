@@ -19,5 +19,5 @@ jobs:
     steps:
       - name: Llamar a /api/admin/sync
         run: |
-          curl -sf --max-time 120 -X POST "${{ secrets.APP_URL }}/api/admin/sync" \
+          curl -sf --max-time 300 -X POST "${{ secrets.APP_URL }}/api/admin/sync" \
             -H "X-Sync-Secret: ${{ secrets.SYNC_SECRET }}"
